@@ -1,35 +1,86 @@
+package Jokenpo;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class MainTest {
+public class JokenpoTest {
 
-    private Main jogo;
+    private Jokenpo jokenpo;
 
     @BeforeEach
-    public void inicializa() {
-        jogo = new Main();
+    void setUp() {
+        jokenpo = new Jokenpo();
     }
 
     @Test
-    public void Empate() {
-        assertEquals(0, jogo.jogar(1, 1));
-        assertEquals(0, jogo.jogar(2, 2));
-        assertEquals(0, jogo.jogar(3, 3));
+    void testEmpatePapel() {
+        assertEquals(0, jokenpo.jogar(1, 1));
     }
 
     @Test
-    public void pessoa1Ganha() {
-        assertEquals(1, jogo.jogar(1, 2));
-        assertEquals(1, jogo.jogar(2, 3));
-        assertEquals(1, jogo.jogar(3, 1));
+    void testEmpatePedra() {
+        assertEquals(0, jokenpo.jogar(2, 2));
     }
 
     @Test
-    public void pessoa2Ganha() {
-        assertEquals(2, jogo.jogar(2, 1));
-        assertEquals(2, jogo.jogar(3, 2));
-        assertEquals(2, jogo.jogar(1, 3));
+    void testEmpateTesoura() {
+        assertEquals(0, jokenpo.jogar(3, 3));
+    }
+
+    @Test
+    void testJogador1Vence() {
+        assertEquals(1, jokenpo.jogar(1, 2));
+    }
+
+    @Test
+    void testJogador1VenceOutraCombinacao() {
+        assertEquals(1, jokenpo.jogar(2, 3));
+    }
+
+    @Test
+    void testJogador1VenceOutraCombinacao2() {
+        assertEquals(1, jokenpo.jogar(3, 1));
+    }
+
+    @Test
+    void testJogador2Vence() {
+        assertEquals(2, jokenpo.jogar(2, 1));
+    }
+
+    @Test
+    void testJogador2VenceOutraCombinacao() {
+        assertEquals(2, jokenpo.jogar(3, 2));
+    }
+
+    @Test
+    void testJogador2VenceOutraCombinacao2() {
+        assertEquals(2, jokenpo.jogar(1, 3));
+    }
+
+    @Test
+    void testJogador1Invalido() {
+        assertEquals(-1, jokenpo.jogar(0, 2));
+    }
+
+    @Test
+    void testJogador2Invalido() {
+        assertEquals(-1, jokenpo.jogar(1, 0));
+    }
+
+    @Test
+    void testJogador1MaiorQue3() {
+        assertEquals(-1, jokenpo.jogar(4, 2));
+    }
+
+    @Test
+    void testJogador2MaiorQue3() {
+        assertEquals(-1, jokenpo.jogar(1, 4));
+    }
+
+    @Test
+    void testAmbosInvalidos() {
+        assertEquals(-1, jokenpo.jogar(0, 4));
     }
 }

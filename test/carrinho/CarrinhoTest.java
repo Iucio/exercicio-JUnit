@@ -1,101 +1,97 @@
 package carrinho;
 
-import org.junit.jupiter.api.Assertions;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import produto.Produto;
 import produto.ProdutoNaoEncontradoException;
 
-public class CarrinhoTest {
-	
-	private Carrinho carrinho;
+class CarrinhoTest {
 
-	@BeforeEach
-	public void inicializa() {
-	    carrinho = new Carrinho();
-	}
+    private Carrinho carrinho;
 
-	@Test
-	public void testAdditem() {
-	    Produto produto = new Produto("Coca Cola 2l", 11.0);
+    @BeforeEach
+    void setUp() {
+        carrinho = new Carrinho();
+    }
 
-	    carrinho.addItem(produto);
+    @Test
+    void testAddItem() {
+        Produto produto = new Produto("Coca Cola 2l", 10.0);
 
-	    Assertions.assertEquals(1, carrinho.getQtdeItems());
-	}
+        carrinho.addItem(produto);
 
-	@Test
-	public void testAddMaisDeUmItem() {
-	    Produto produto1 = new Produto("Coca Cola 2l", 11.0);
-	    Produto produto2 = new Produto("Macarrao", 9.0);
+        assertEquals(1, carrinho.getQtdeItems());
+    }
 
-	    carrinho.addItem(produto1);
-	    carrinho.addItem(produto2);
+    @Test
+    void testAddMaisDeUmItem() {
+        Produto produto1 = new Produto("Coca Cola 2l", 10.0);
+        Produto produto2 = new Produto("Macarrao", 5.0);
 
-	    Assertions.assertEquals(2, carrinho.getQtdeItems());
-	}
+        carrinho.addItem(produto1);
+        carrinho.addItem(produto2);
 
-	@Test
-	public void testGetValorTotal() {
-	    Produto produto1 = new Produto("Coca Cola 2l", 11.0);
-	    Produto produto2 = new Produto("Macarrao", 9.0);
+        assertEquals(2, carrinho.getQtdeItems());
+    }
 
-	    carrinho.addItem(produto1);
-	    carrinho.addItem(produto2);
+    @Test
+    void testGetValorTotal() {
+        Produto produto1 = new Produto("Coca Cola 2l", 10.0);
+        Produto produto2 = new Produto("Macarrao", 5.0);
 
-	    Assertions.assertEquals(20.0, carrinho.getValorTotal());
-	}
+        carrinho.addItem(produto1);
+        carrinho.addItem(produto2);
 
-	@Test
-	public void testRemoveitem() throws ProdutoNaoEncontradoException {
-	    Produto produto = new Produto("Trident", 2.0);
+        assertEquals(15.0, carrinho.getValorTotal());
+    }
 
-	    carrinho.addItem(produto);
-	    carrinho.removeItem(produto);
+    @Test
+    void testRemoveItem() throws ProdutoNaoEncontradoException {
+        Produto produto = new Produto("Coca Cola 2l", 10.0);
 
-	    Assertions.assertEquals(0, carrinho.getQtdeItems());
-	}
+        carrinho.addItem(produto);
+        carrinho.removeItem(produto);
 
-	@Test
-	public void testRemoveItemNaoEncontrado() {
-	    Produto produto = new Produto("Arroz", 10.0);
+        assertEquals(0, carrinho.getQtdeItems());
+    }
 
-	    Assertions.assertThrows(ProdutoNaoEncontradoException.class, () -> {
-	        carrinho.removeItem(produto);
-	    });
-	}
+    @Test
+    void testRemoveItemNaoEncontrado() {
+        Produto produto = new Produto("Coca Cola 2l", 10.0);
 
-	@Test
-	public void testGetQtdeItems() {
-	    Produto produto1 = new Produto("Coca Cola 2l", 11.0);
-	    Produto produto2 = new Produto("Macarrao", 9.0);
-	    Produto produto3 = new Produto("Trident", 2.0);
+        assertThrows(
+            ProdutoNaoEncontradoException.class,
+            () -> carrinho.removeItem(produto)
+        );
+    }
 
-	    carrinho.addItem(produto1);
-	    carrinho.addItem(produto2);
-	    carrinho.addItem(produto3);
+    @Test
+    void testEsvazia() {
+        Produto produto1 = new Produto("Coca Cola 2l", 10.0);
+        Produto produto2 = new Produto("Macarrao", 5.0);
 
-	    Assertions.assertEquals(3, carrinho.getQtdeItems());
-	}
+        carrinho.addItem(produto1);
+        carrinho.addItem(produto2);
 
-	@Test
-	public void testEsvazia() {
-	    Produto produto1 = new Produto("Coca Cola 2l", 11.0);
-	    Produto produto2 = new Produto("500 gramas queijo mussarela", 25.0);
+        carrinho.esvazia();
 
-	    carrinho.addItem(produto1);
-	    carrinho.addItem(produto2);
+        assertEquals(0, carrinho.getQtdeItems());
+    }
 
-	    carrinho.esvazia();
+    @Test
+    void testEsvaziaValorTotal() {
+        Produto produto1 = new Produto("Coca Cola 2l", 10.0);
+        Produto produto2 = new Produto("Macarrao", 5.0);
 
-	    Assertions.assertEquals(0, carrinho.getQtdeItems());
-	}
+        carrinho.addItem(produto1);
+        carrinho.addItem(produto2);
 
+        carrinho.esvazia();
 
-
+        assertEquals(0.0, carrinho.getValorTotal());
+    }
 }

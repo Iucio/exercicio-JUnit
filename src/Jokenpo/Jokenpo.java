@@ -1,4 +1,7 @@
-public class Main {
+package Jokenpo;
+
+public class Jokenpo {
+		
 
     /**
      * Esse método calcula o vencedor do jogo Jokenpo (pedra, papel e tesoura)
